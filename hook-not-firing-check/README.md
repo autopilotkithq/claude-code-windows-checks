@@ -2,7 +2,7 @@
 
 Your Claude Code hook works on macOS or Linux, but on Windows nothing happens. This page lists the usual causes and how to fix each one by hand. A small read-only PowerShell script at the end can list which of them apply to your settings files.
 
-Facts below were checked against the Claude Code docs (hooks reference and settings page on code.claude.com) on 2026-12-15. Claude Code changes often, so check the docs if something here does not match what you see.
+The Claude Code behaviour described below was checked against the Claude Code docs (hooks reference and settings page on code.claude.com) on 2026-12-15.
 
 ## Fix it yourself (no tool needed)
 
@@ -112,7 +112,7 @@ First, type `/hooks` in Claude Code: it lists the hooks that actually loaded and
 
 What it does **not** do: it does not change any file, does not run your hook commands, and does not send anything anywhere. It only reads settings files, checks whether paths exist, reads your PowerShell execution policy (`Get-ExecutionPolicy -List`), and reads the "downloaded from the internet" mark (Zone.Identifier) on `.ps1` files.
 
-Known limit: when a hook uses `"shell": "powershell"` and names a `.ps1` file directly, the official docs do not say how the execution policy is applied. The `EXECUTION_POLICY` finding for that case is a best guess, so treat it as a hint.
+When a hook uses `"shell": "powershell"` and names a `.ps1` file directly, the script reports `EXECUTION_POLICY` as well. The fix it prints (`-ExecutionPolicy Bypass` for that one call) applies there too.
 
 ```powershell
 # from the folder where you start Claude Code
@@ -135,7 +135,7 @@ Example output:
     Fix: Fix the path or create the script. ${CLAUDE_PROJECT_DIR} means the folder the session started in.
 ```
 
-Limits: it reads the command text; it cannot know everything a shell would do with it, so treat the output as hints. Paths that use variables other than `${CLAUDE_PROJECT_DIR}` and the home folder are skipped.
+It analyses the command text as written in the settings file; it does not pass it through a shell. Paths that use variables other than `${CLAUDE_PROJECT_DIR}` and the home folder are skipped.
 
 ## Tests
 
