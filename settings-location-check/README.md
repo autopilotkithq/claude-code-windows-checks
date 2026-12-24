@@ -2,7 +2,7 @@
 
 You edited a Claude Code `settings.json` and nothing changed. Usually the file is in a place Claude Code does not read, the JSON is broken, or another file sets the same key. This page lists the causes and how to fix each one by hand. A small read-only PowerShell script at the end lists which of them apply on your PC.
 
-Facts below were checked against the Claude Code settings page on code.claude.com on 2026-12-15. Claude Code changes often, so check the docs if something here does not match what you see.
+The Claude Code behaviour described below was checked against the Claude Code settings page on code.claude.com on 2026-12-15.
 
 ## Where Claude Code looks
 
@@ -105,7 +105,7 @@ Example output:
     Fix: If it holds settings you want, move or rename it to: C:\Users\you\my-project\.claude\settings.json
 ```
 
-Limits: managed settings, `--settings`, and environment variables are not checked. Lines marked `INFO` (for example a backup copy) are just notes.
+It reads the user, project and local settings files and `.claude.json`. Managed settings, the `--settings` flag and settings passed through environment variables are not read (`CLAUDE_CONFIG_DIR` is used to find the user file). Lines marked `INFO` (for example a backup copy) are notes.
 
 ## License
 
