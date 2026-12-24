@@ -15,5 +15,5 @@ License: MIT. Made by Autopilot Kit.
 
 ## More free tools by Autopilot Kit
 - [keep-going](https://github.com/autopilotkithq/keep-going): a Stop hook that sends routine "Shall I...?" questions back once; risky questions still reach you
-- [weekly-open-data](https://github.com/autopilotkithq/weekly-open-data): free weekly CSV samples of public tenders and research citations from official open data
+- [weekly-open-data](https://github.com/autopilotkithq/weekly-open-data): free CSV samples of public tenders and research citations from official open data
 - [autopilotkithq.github.io](https://autopilotkithq.github.io/): printable puzzles, math worksheets and a tender search helper
